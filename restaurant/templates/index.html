@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+  /* Features Section Styles */
+/* .features-section {
+    padding: 60px 20px;
+    background: #f9f9f9;
+} */
+
+.features-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.feature-icon {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 4px solid #f0f0f0;
+}
+
+.feature-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.feature-card h2 {
+    color: #2c3e50;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.feature-card p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.feature-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #e74c3c;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 500;
+    transition: background 0.3s ease;
+    margin-top: auto;
+}
+
+.feature-btn:hover {
+    background: #c0392b;
+    text-decoration: none;
+    color: white;
+}
+
+.opening-hours {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0 0;
+    text-align: left;
+    width: 100%;
+}
+
+.opening-hours li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+}
+
+.opening-hours li:last-child {
+    border-bottom: none;
+}
+
+.day {
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+.time {
+    color: #e74c3c;
+    font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .features-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .feature-card {
+        padding: 20px;
+    }
+}
+</style>
+<section>
+    <article id="hero">
+      <h1 class="heading_shadow">SPECIAL OFFER</h1>
+      <p>
+        30% Off This Weekend 
+      </p>
+      <a href="#" class="cta"> Book now </a>
+    </article>
+  </section>
+  
+  <!-- Customized Section -->
+  <section class="features-section">
+    <div class="features-container">
+      <article class="feature-card">
+        <div class="feature-icon">
+          <img src="{% static 'img/grill.jpg' %}" alt="Grilled dishes">
+        </div>
+        <h2>Our New Menu</h2>
+        <p>
+          Our menu consists of 12-15 seasonal items based on Italian, Greek, and Turkish culture.
+        </p>
+        <a href="{% url 'menu' %}" class="feature-btn">See our new menu →</a>
+      </article>
+      
+      <article class="feature-card">
+        <div class="feature-icon">
+          <img src="{% static 'img/salad.jpg' %}" alt="Fresh salad">
+        </div>
+        <h2>Book a table</h2>
+        <p>
+          Reserve your table for an Italian, Greek, and Turkish dining experience.
+        </p>
+        <a href="{% url 'book' %}" class="feature-btn">Book your table now →</a>
+      </article>
+      
+      <article class="feature-card">
+        <div class="feature-icon">
+          <img src="{% static 'img/head_chef.jpg' %}" alt="Head chef">
+        </div>
+        <h2>Opening Hours</h2>
+        <p>
+          The Little Lemon Restaurant is open 7 days a week, except for public holidays. 
+        </p>
+        <ul class="opening-hours">
+          <li><span class="day">Mon - Fri:</span> <span class="time">2pm - 10pm</span></li>
+          <li><span class="day">Sat:</span> <span class="time">2pm - 11pm</span></li>
+          <li><span class="day">Sun:</span> <span class="time">2pm - 9pm</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+{% endblock %}

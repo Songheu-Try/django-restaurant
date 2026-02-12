@@ -1,0 +1,328 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    /* Modern Box Style Menu */
+    .menu-box-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    .menu-title {
+        text-align: center;
+        color: #2c3e50;
+        margin: 30px 0;
+        font-size: 2.5rem;
+        font-weight: 300;
+        position: relative;
+    }
+    
+    .menu-title:after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(to right, #3498db, #2ecc71);
+        margin: 15px auto;
+        border-radius: 2px;
+    }
+    
+    .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+    }
+    
+    .menu-item-box {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border: 1px solid #eee;
+        position: relative;
+    }
+    
+    .menu-item-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    /* Image Section Styles */
+    .menu-item-image {
+        width: 100%;
+        height: 200px;
+        overflow: hidden;
+        position: relative;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    }
+    
+    .menu-item-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    
+    .menu-item-box:hover .menu-item-image img {
+        transform: scale(1.05);
+    }
+    
+    .image-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #7f8c8d;
+        font-style: italic;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    }
+    
+    .menu-item-header {
+        padding: 20px;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    }
+    
+    .menu-item-name {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin: 0;
+    }
+    
+    .menu-item-price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #e74c3c;
+        background: white;
+        padding: 8px 15px;
+        border-radius: 20px;
+        box-shadow: 0 3px 10px rgba(231, 76, 60, 0.2);
+    }
+    
+    .menu-item-description {
+        padding: 20px;
+        color: #5d6d7e;
+        line-height: 1.6;
+        font-size: 1rem;
+        min-height: 100px;
+    }
+    
+    .menu-item-footer {
+        padding: 15px 20px;
+        background: #f8f9fa;
+        border-top: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .menu-item-category {
+        font-size: 0.9rem;
+        color: #7f8c8d;
+        padding: 4px 12px;
+        background: white;
+        border-radius: 15px;
+        border: 1px solid #eee;
+    }
+    
+    .menu-item-popular {
+        display: inline-flex;
+        align-items: center;
+        color: #f39c12;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+    
+    .menu-item-popular:before {
+        content: '★';
+        margin-right: 5px;
+        font-size: 1rem;
+    }
+    
+    .menu-highlight {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 100%;
+        background: linear-gradient(to bottom, #3498db, #2ecc71);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .menu-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .menu-title {
+            font-size: 2rem;
+        }
+        
+        .menu-item-image {
+            height: 180px;
+        }
+    }
+    
+    /* Optional: Add some animations */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .menu-item-box {
+        animation: fadeInUp 0.5s ease forwards;
+        opacity: 0;
+    }
+    
+    .menu-item-box:nth-child(1) { animation-delay: 0.1s; }
+    .menu-item-box:nth-child(2) { animation-delay: 0.2s; }
+    .menu-item-box:nth-child(3) { animation-delay: 0.3s; }
+    .menu-item-box:nth-child(4) { animation-delay: 0.4s; }
+    .menu-item-box:nth-child(5) { animation-delay: 0.5s; }
+    .menu-item-box:nth-child(6) { animation-delay: 0.6s; }
+    
+    /* Filter buttons if you want to add categories */
+    .menu-filters {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin: 30px 0;
+        flex-wrap: wrap;
+    }
+    
+    .filter-btn {
+        padding: 8px 20px;
+        border: 2px solid #3498db;
+        background: white;
+        color: #3498db;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+    
+    .filter-btn:hover,
+    .filter-btn.active {
+        background: #3498db;
+        color: white;
+    }
+</style>
+
+<div class="menu-box-container">
+    <h1 class="menu-title">Our Menu</h1>
+    
+    <!-- Optional Filter Buttons (if you add categories) -->
+    <!--
+    <div class="menu-filters">
+        <button class="filter-btn active" data-filter="all">All Items</button>
+        <button class="filter-btn" data-filter="appetizer">Appetizers</button>
+        <button class="filter-btn" data-filter="main">Main Course</button>
+        <button class="filter-btn" data-filter="dessert">Desserts</button>
+        <button class="filter-btn" data-filter="drink">Drinks</button>
+    </div>
+    -->
+    
+    <div class="menu-grid">
+        {% for item in menu %}
+        <div class="menu-item-box">
+            <div class="menu-highlight"></div>
+            
+            <!-- Image Section -->
+            <div class="menu-item-image">
+                {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}" loading="lazy">
+                {% else %}
+                    <div class="image-placeholder">
+                        Image Coming Soon
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="menu-item-header">
+                <h3 class="menu-item-name">{{ item.name }}</h3>
+                <div class="menu-item-price">${{ item.price }}.00</div>
+            </div>
+            
+            <div class="menu-item-description">
+                {% if item.decription %}
+                    {{ item.decription }}
+                {% else %}
+                    <!-- Fallback description or empty state -->
+                    <span style="color: #95a5a6; font-style: italic;">
+                        Delicious item prepared with care
+                    </span>
+                {% endif %}
+            </div>
+            
+            <div class="menu-item-footer">
+                <span class="menu-item-category">
+                    {% if item.category %}
+                        {{ item.category }}
+                    {% else %}
+                        Menu Item
+                    {% endif %}
+                </span>
+                {% if item.is_popular %}
+                    <span class="menu-item-popular">Popular</span>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Optional JavaScript for filter functionality -->
+<script>
+    // If you add filter buttons, use this JavaScript
+    document.addEventListener('DOMContentLoaded', function() {
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const menuItems = document.querySelectorAll('.menu-item-box');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                
+                menuItems.forEach(item => {
+                    const category = item.querySelector('.menu-item-category').textContent.toLowerCase();
+                    
+                    if (filter === 'all' || category.includes(filter)) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'translateY(0)';
+                        }, 100);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+    });
+</script>
+
+{% endblock %}

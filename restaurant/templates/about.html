@@ -1,0 +1,310 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+  /* About Page Specific Styles */
+  .about-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+  }
+
+  .about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .about-header {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+  }
+
+  .about-header h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+  }
+
+  .about-header h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #ff7e5f, #feb47b);
+    border-radius: 2px;
+  }
+
+  .about-header p {
+    font-size: 1.2rem;
+    color: #6c757d;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .about-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .about-content {
+    padding-right: 30px;
+  }
+
+  .about-content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #495057;
+    margin-bottom: 25px;
+    position: relative;
+    padding-left: 20px;
+    border-left: 3px solid transparent;
+    transition: all 0.3s ease;
+  }
+
+  .about-content p:hover {
+    border-left: 3px solid #ff7e5f;
+    padding-left: 30px;
+    color: #2c3e50;
+  }
+
+  .about-content p::before {
+    content: "•";
+    color: #ff7e5f;
+    font-size: 1.5rem;
+    position: absolute;
+    left: 0;
+    top: -2px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .about-content p:hover::before {
+    opacity: 1;
+  }
+
+  .about-image {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.5s ease;
+  }
+
+  .about-image:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+  }
+
+  .about-image img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .about-image:hover img {
+    transform: scale(1.05);
+  }
+
+  .image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    color: white;
+    padding: 30px 20px 20px;
+    text-align: center;
+    font-style: italic;
+    font-size: 1rem;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .about-image:hover .image-caption {
+    transform: translateY(0);
+  }
+
+  /* Decorative Elements */
+  .about-decoration {
+    position: absolute;
+    opacity: 0.1;
+    z-index: 0;
+  }
+
+  /* .decoration-1 {
+    top: 10%;
+    left: 5%;
+    width: 100px;
+    height: 100px;
+    border: 3px solid #ff7e5f;
+    border-radius: 50%;
+  } */
+
+  /* .decoration-2 {
+    bottom: 10%;
+    right: 5%;
+    width: 150px;
+    height: 150px;
+    border: 3px solid #feb47b;
+    border-radius: 50%;
+  } */
+
+  /* Responsive Design */
+  @media (max-width: 992px) {
+    .about-row {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .about-content {
+      padding-right: 0;
+    }
+
+    .about-header h1 {
+      font-size: 2.8rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .about-section {
+      padding: 40px 0;
+    }
+
+    .about-header h1 {
+      font-size: 2.2rem;
+    }
+
+    .about-content p {
+      font-size: 1rem;
+      padding-left: 15px;
+    }
+
+    .about-image img {
+      height: 400px;
+    }
+  }
+
+  /* Animation */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .about-content p {
+    animation: fadeInUp 0.6s ease forwards;
+    opacity: 0;
+  }
+
+  .about-content p:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+
+  .about-content p:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .about-content p:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  .about-content p:nth-child(4) {
+    animation-delay: 0.4s;
+  }
+
+  .about-content p:nth-child(5) {
+    animation-delay: 0.5s;
+  }
+
+  .about-content p:nth-child(6) {
+    animation-delay: 0.6s;
+  }
+
+  .about-image {
+    animation: fadeInUp 0.8s ease 0.3s forwards;
+    opacity: 0;
+  }
+</style>
+<section class="about-section">
+  <!-- Decorative elements -->
+  <!-- <div class="about-decoration decoration-1"></div>
+  <div class="about-decoration decoration-2"></div> -->
+
+  <div class="about-container">
+    <article>
+      <div class="about-header">
+        <h1>About Us</h1>
+        <p>Discover the story behind Little Lemon</p>
+      </div>
+
+      <!--Begin row-->
+      <div class="about-row">
+        <!--Begin content column-->
+        <div class="about-content">
+          <p>
+            Based in Chicago, Illinois, Little Lemon is a family owned
+            Mediterranean restaurant, focused on traditional recipes served with a
+            modern twist.
+          </p>
+          <p>
+            The chefs draw inspiration from Italian, Greek, and Turkish culture
+            and have a menu of 12-15 items that they rotate seasonally.
+          </p>
+
+          <p>
+            The restaurant has a rustic and relaxed atmosphere with moderate
+            prices, making it a popular place for a meal any time of the day.
+          </p>
+
+          <p>
+            Little Lemon is owned by two Italian brothers, Mario and Adrian, who
+            moved to the United States to pursue their shared dream of owning a
+            restaurant.
+          </p>
+
+          <p>
+            To craft the menu, Mario relies on family recipes and his experience
+            as a chef in Italy.
+          </p>
+
+          <p>
+            Adrian does all the marketing for the restaurant and led the effort to
+            expand the menu beyond classic Italian to incorporate additional
+            cuisines from the mediterranean region.
+          </p>
+        </div>
+        <!--End content column-->
+
+        <!--Begin image column-->
+        <div class="about-image">
+          <img src="{% static 'img/mario-and-adrian.jpg' %}" alt="Mario and Adrian" />
+          <div class="image-caption">
+            Little Lemon owners Mario and Adrian.
+          </div>
+        </div>
+        <!--End image column-->
+      </div>
+      <!--End row-->
+    </article>
+  </div>
+</section>
+{% endblock %}
